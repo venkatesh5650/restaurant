@@ -1,0 +1,25 @@
+.category-tabs {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.tab-scroll {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.tab-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tab-btn.active {
+  background: #ff8800;
+  color: white;
+  border-color: #ff8800;
+}

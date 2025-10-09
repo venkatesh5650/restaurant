@@ -1,0 +1,81 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ff8800;
+  padding: 12px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-btn {
+  background: none;      /* Remove default button background */
+  border: none;          /* Remove default button border */
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  background: none;      /* Remove default button background if cart is now button */
+  border: none;
+}
+
+.cart-svg {
+  color: #fff;
+  width: 28px;
+  height: 28px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #fff;
+  color: #ff8800;
+  font-weight: 600;
+  border-radius: 50%;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+
+/* RESPONSIVE HEADER STYLING */
+@media (max-width: 768px) {
+  .logo-btn {
+    font-size: 18px;
+  }
+
+  .cart-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart-count {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 14px;
+  }
+
+  .logo-btn {
+    font-size: 16px;
+  }
+
+  .cart-svg {
+    width: 22px;
+    height: 22px;
+  }
+}
