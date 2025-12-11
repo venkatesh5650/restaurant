@@ -14,8 +14,8 @@
 }
 
 .logo-btn {
-  background: none;      /* Remove default button background */
-  border: none;          /* Remove default button border */
+  background: none; /* Remove default button background */
+  border: none; /* Remove default button border */
   color: #fff;
   font-size: 22px;
   font-weight: 700;
@@ -26,7 +26,7 @@
 .cart-icon {
   position: relative;
   cursor: pointer;
-  background: none;      /* Remove default button background if cart is now button */
+  background: none; /* Remove default button background if cart is now button */
   border: none;
 }
 

@@ -1,38 +1,37 @@
-import {BrowserRouter, Route, Switch, Redirect} from 'react-router-dom'
-import Cookies from 'js-cookie'
+import {useEffect, useState} from 'react'
+import CategoryTabs from './components/CategoryTabs'
+import Header from './components/Header'
 
-import Home from './components/Home'
-import Login from './components/Login'
-import Cart from './components/Cart'
-import ProtectedRoute from './components/ProtectedRoute'
-import {CartProvider} from './context/CartContext'
+const API_URL =
+  'https://apis2.ccbp.in/restaurant-app/restaurant-menu-list-details'
 
-import './App.css'
+export default function App() {
+  const [data, setData] = useState(null)
+  const [activeTab, setActiveTab] = useState(null)
+  const [cartCount, setCartCount] = useState(0)
 
-const App = () => {
-  const jwtToken = Cookies.get('jwt_token')
+  useEffect(() => {
+    const fetchMenu = async () => {
+      const res = await fetch(API_URL)
+      const json = await res.json()
+      setData(json[0])
+      setActiveTab(json[0].table_menu_list[0].menu_category_id) // first category active
+    }
+    fetchMenu()
+  }, [])
+
+  if (!data) return <p className="text-center mt-10">Loading...</p>
 
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <Switch>
-          {/* Login Route */}
-          <Route
-            exact
-            path="/login"
-            render={() => (jwtToken ? <Redirect to="/" /> : <Login />)}
-          />
-
-          {/* Protected Routes */}
-          <ProtectedRoute exact path="/" component={Home} />
-          <ProtectedRoute exact path="/cart" component={Cart} />
-
-          {/* Redirect unmatched routes to login or home based on auth */}
-          <Route render={() => <Redirect to={jwtToken ? '/' : '/login'} />} />
-        </Switch>
-      </BrowserRouter>
-    </CartProvider>
+    <div className="app">
+      <Header restaurantName={data.restaurant_name} cartCount={cartCount} />
+      <CategoryTabs
+        menuList={data.table_menu_list}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        cartCount={cartCount}
+        setCartCount={setCartCount}
+      />
+    </div>
   )
 }
-
-export default App
